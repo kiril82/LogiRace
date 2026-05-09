@@ -1,0 +1,380 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #0a0c10;
+    color: #00f2ff;
+    font-family: 'Courier New', Courier, monospace; /* топ шрифт з пробілами легкими */
+    cursor: pointer;
+    /* АБО */
+    cursor: crosshair;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* багато маленьких білих зірок через градієнт зробив*/
+    background-color: #05070a;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 160px 120px, #ddd, rgba(0,0,0,0));
+    background-size: 200px 200px; /* повтор  */
+    z-index: -1;
+   
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 4px solid #2e0304;
+    background-color: #6d0000;
+}
+
+.logo-conteiner h1{
+   margin: 0;
+    font-size: 32px;
+    letter-spacing: 2px;
+    
+    animation: logoGlitch 9s ease-in-out infinite;
+}
+/*ефект перебоїв лого*/
+@keyframes logoGlitch {
+    0%, 10% {
+        opacity: 1;
+        text-shadow: 0 0 10px #00f2ff;
+    }
+    5% {
+        opacity: 0.7;
+    }
+
+    11% {
+        opacity: 0.8;
+        transform: scaleY(1);
+    }
+    14% {
+        opacity: 0.9;
+        transform: scaleY(1);
+        color: #baf7ff;
+    }
+    20% {
+        opacity: 0.9;
+        transform: scaleY(1);
+    }
+    33% {
+        opacity: 1;
+        color: #19f3ff;
+    }
+
+    14%, 60% {
+        opacity: 1;
+    }
+
+    61% {
+        opacity: 0.8;
+    }
+    68% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.nav{
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+/*сайт UIverse*/
+.nav a{
+  position: relative;
+  padding: 10px 20px;
+  border-radius: 7px;
+  border: 1px solid #00f2ff;
+  font-size: 14px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 2px;
+  background: transparent;
+  text-decoration: none;
+  color: #00f2ff;
+  overflow: hidden;
+  box-shadow: 0 0 0 0 transparent;
+  -webkit-transition: all 0.2s ease-in;
+  -moz-transition: all 0.2s ease-in;
+  transition: all 0.2s ease-in;
+  display: flex;
+  flex-wrap: nowrap
+}
+
+nav a:hover{
+  background: rgb(61, 106, 255);
+  box-shadow: 0 0 30px 5px rgba(0, 142, 236, 0.815);
+  -webkit-transition: all 0.2s ease-out;
+  -moz-transition: all 0.2s ease-out;
+  transition: all 0.2s ease-out;
+}
+
+nav a:hover::before {
+  -webkit-animation: sh02 0.5s 0s linear;
+  -moz-animation: sh02 0.5s 0s linear;
+  animation: sh02 0.5s 0s linear;
+}
+
+nav a::before {
+  content: '';
+  display: block;
+  width: 0px;
+  height: 86%;
+  position: absolute;
+  top: 7%;
+  left: 0%;
+  opacity: 0;
+  background: #fff;
+  box-shadow: 0 0 50px 30px #fff;
+  -webkit-transform: skewX(-20deg);
+  -moz-transform: skewX(-20deg);
+  -ms-transform: skewX(-20deg);
+  -o-transform: skewX(-20deg);
+  transform: skewX(-20deg);
+}
+
+@keyframes sh02 {
+  from {
+    opacity: 0;
+    left: 0%;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    left: 100%;
+  }
+}
+
+
+
+
+.nav a:hover {
+    background: #e0af41;
+    border: 1px solid #f2c8b3;
+    box-shadow: 0px 4px 20px 10px rgba(245,212,196,0.4);
+}
+
+p{
+    font-size: 18px;
+} 
+ 
+ 
+.AMI{
+    text-align: center;
+    color: #ffa30f;
+    border: 2px solid #6d0000;
+    margin: 20px;
+    border-radius: 10px;
+    
+    animation: blink 2s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    60% { opacity: 0.6; }
+    80% { opacity: 0.8; }
+    0%{ opacity: 1; }
+}
+
+.mars-sphere {
+    position: relative; 
+    width: 450px;
+    height: 450px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9), 
+    0 0 30px rgba(0, 242, 255, 0.2);
+    z-index: 10;
+}
+
+.mars-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    
+    transform: scale(1.2); 
+}
+
+
+.data-item{
+    font-family: 'Courier New', Courier, monospace;
+    margin-left: 15px;
+}
+
+
+.zag{
+    color: #d46357;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    font-size: 26px;
+    margin-top: 70px;
+}
+
+.pidzag{
+    color: #ffa30f;
+}
+
+.prybul{
+    font-size: 18px;
+}
+
+.arhiv-container1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+}
+
+
+.mars-pos {
+    position: relative;
+    width: 350px;
+}
+ 
+.mars-pos img {
+    width: 100%;
+    border-radius: 15px;
+    border: 2px solid #333;
+    transition: 0.5s;
+}
+
+.mars-pos:hover img {
+    border-color: #00f2ff;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
+}
+
+.pidpys {
+    color: #888;
+    display: block;
+    margin-top: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+
+.arrow-container{
+    margin: 15px;
+}
+
+.ter{
+    color: #ffa30f;
+    margin-top: 10px;
+
+}
+
+.arrow{
+    color: #fc5426;
+    font-size: 70px;
+    display: flex;
+    justify-content: center;
+    text-shadow: 0px 0px 9px #CE5612;
+
+    animation:  X-Axis 2s infinite;
+}
+
+@keyframes X-Axis {
+0%{transform: translateX(0);}
+50% {transform: translateX(40px);}
+100% {transform: translateX(0);}
+}
+
+.ramka{
+    background: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    margin: 10px;
+    
+}
+
+.ramka2{
+    border: 2px solid #00f2ff;
+    padding: 5px;
+    margin: 15px;
+    border-radius: 5px;
+    background: rgba(0, 242, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+    color: white;
+    
+}
+
+.ramka:hover{
+    border: 2px solid #00f2ff;
+    background: rgba(0, 242, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+    transition: 0.8s;
+    transform: scale(1.02);
+}
+
+.ramka2:hover{
+    border: 2px dashed #9dfccb;
+    background: rgba(50, 191, 78, 0.75);
+    box-shadow: 0 0 15px rgba(118, 253, 172, 0.99);
+    color: #d5edf2;
+    transition: 0.5s;
+    transform: scale(1.02);
+}
+
+.sol{
+  align-items: center;
+  border: 2px solid #6d0000;
+  background: rgba(0, 242, 255, 0.05);
+  margin: 15px;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.mision p{
+    color: #00f2ff;
+}
+
+footer{
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    background: rgba(0, 242, 255, 0.05);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+    color: #00f2ff;
+    display: flex;
+    flex-wrap: nowrap;
+}
+/*ЛОГО ГРИ ЯКОЮ Я НАДИХАВСЯ*/
+.gra img{
+    width: 100px;
+    border-radius: 15px;
+    border: 2px solid #333;
+    display: flex;
+    text-decoration: none;
+    color: #00f2ff;
+}
+
+.a{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
